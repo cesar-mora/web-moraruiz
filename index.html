@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>César Mora Ruiz · Economista</title>
+<meta name="description" content="César Mora Ruiz, economista. Pontificia Universidad Católica del Perú. Docencia, experiencia, investigación y publicaciones en analítica de datos y políticas públicas.">
+<style>
+  :root {
+    --ink: #1d232b;
+    --muted: #5b6573;
+    --line: #dfe3e8;
+    --bg: #fbfaf7;
+    --panel: #f2f0ea;
+    --accent: #1f3a5f;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  .layout { display: grid; grid-template-columns: 300px 1fr; max-width: 1120px; margin: 0 auto; }
+
+  /* Barra lateral */
+  aside {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 56px 32px 32px; border-right: 1px solid var(--line);
+  }
+  .photo {
+    width: 168px; height: 168px; border-radius: 50%; object-fit: cover;
+    object-position: 50% 22%; display: block; margin-bottom: 24px;
+    border: 1px solid var(--line);
+  }
+  .name { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; font-weight: 600; margin: 0 0 8px; }
+  .role { margin: 0; color: var(--muted); font-size: .95rem; }
+  .affil { margin: 4px 0 20px; font-size: .95rem; }
+  .side-links { font-size: .95rem; display: grid; gap: 2px; }
+  .side-links a { word-break: break-all; }
+  nav { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
+  nav a {
+    display: block; padding: 4px 0; color: var(--muted); text-decoration: none; font-size: .92rem;
+  }
+  nav a:hover, nav a.on { color: var(--accent); }
+  nav a.on { font-weight: 600; }
+
+  /* Contenido */
+  main { padding: 56px 56px 80px; max-width: 800px; }
+  section { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; margin: 0 0 22px; }
+  h3 { font-size: 1rem; margin: 0; font-weight: 600; }
+  .lead { font-family: var(--serif); font-size: 1.15rem; line-height: 1.7; margin: 0; }
+
+  /* Instituciones con sus cargos */
+  .inst { margin-bottom: 30px; }
+  .inst:last-child { margin-bottom: 0; }
+  .inst-name {
+    font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 700;
+    color: var(--accent); margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  .entry { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; margin-bottom: 16px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry .org { color: var(--muted); font-size: .93rem; grid-column: 1 / -1; }
+  .entry .date { color: var(--muted); font-size: .88rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .entry .date.now { color: var(--accent); font-weight: 600; }
+  .entry p, .entry ul { grid-column: 1 / -1; margin: 4px 0 0; font-size: .96rem; }
+  .entry ul { padding-left: 18px; }
+  .entry li { margin-bottom: 2px; }
+
+  .sub { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 34px 0 14px; font-weight: 600; }
+  section > h2 + .sub { margin-top: 0; }
+
+  .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .line { background: var(--panel); padding: 16px 18px; border-radius: 4px; }
+  .line h3 { margin-bottom: 4px; }
+  .line p { margin: 0; font-size: .93rem; color: var(--muted); }
+
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { display: grid; grid-template-columns: 64px 1fr; column-gap: 14px; margin-bottom: 16px; }
+  .pubs .y { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .pubs .t { font-family: var(--serif); font-size: 1.05rem; }
+  .pubs .v { color: var(--muted); font-size: .93rem; }
+
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; margin: 0; padding: 0; list-style: none; font-size: .95rem; }
+  .facts li { padding: 2px 0; }
+  .facts b { font-weight: 600; }
+
+  .link { font-size: .9rem; white-space: nowrap; }
+  footer { color: var(--muted); font-size: .85rem; padding: 0 56px 40px; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 40px 24px 24px; text-align: center; }
+    .photo { margin: 0 auto 20px; width: 140px; height: 140px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+    main { padding: 40px 24px 60px; }
+    footer { padding: 0 24px 32px; }
+    .lines, .facts { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; }
+    .entry .date { order: -1; }
+    .pubs li { grid-template-columns: 1fr; }
+  }
+  @media print {
+    aside { position: static; height: auto; border: 0; }
+    nav { display: none; }
+    .layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <img class="photo" src="img/foto.jpg" alt="Fotografía de César Mora Ruiz">
+    <h1 class="name">César Mora Ruiz</h1>
+    <p class="role">Economista · Analítica de datos y políticas públicas</p>
+    <p class="affil">Pontificia Universidad Católica del Perú</p>
+    <div class="side-links">
+      <a href="mailto:cmora@pucp.pe">cmora@pucp.pe</a>
+      <a href="https://www.linkedin.com/in/cesarmora85" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <nav aria-label="Secciones">
+      <a href="#presentacion">Presentación</a>
+      <a href="#docencia">Docencia</a>
+      <a href="#experiencia">Experiencia profesional</a>
+      <a href="#trabajos">Sector público y cooperación</a>
+      <a href="#investigacion">Líneas de investigación</a>
+      <a href="#publicaciones">Publicaciones</a>
+      <a href="#formacion">Formación y reconocimientos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <section id="presentacion">
+      <h2>Presentación</h2>
+      <p class="lead">
+        Economista con amplia experiencia en analítica de datos, gestión pública, investigación aplicada y docencia universitaria; magíster en Economía por la PUCP y en Economía de las Políticas Públicas por la Barcelona Graduate School of Economics.
+        He trabajado en el diagnóstico de problemas socioeconómicos y en el planeamiento, seguimiento y evaluación de programas y políticas para la OIT, el Banco Mundial y los ministerios de Educación, Desarrollo e Inclusión Social, Producción y Trabajo del Perú.
+        Enseño ciencia de datos, econometría y evaluación de impacto con R, Python y Stata.
+      </p>
+    </section>
+
+    <!-- ============ DOCENCIA ============ -->
+    <section id="docencia">
+      <h2>Docencia</h2>
+
+      <div class="inst">
+        <p class="inst-name">Pontificia Universidad Católica del Perú (PUCP)</p>
+        <div class="entry">
+          <h3>Asesor del taller de Seminario de Tesis · Pregrado de Economía</h3>
+          <span class="date now">2026 – hoy</span>
+          <p>Asesoría a estudiantes que desarrollan sus tesis sobre informalidad laboral, acceso al sistema de pensiones y bienestar económico subjetivo.</p>
+        </div>
+        <div class="entry">
+          <h3>Microeconomía 2</h3>
+          <span class="date now">2026</span>
+        </div>
+        <div class="entry">
+          <h3>Stata para Ciencias Sociales y Gestión Pública · QLAB-PUCP</h3>
+          <span class="date">2022 – 2024</span>
+          <p>Curso de 24 horas, nivel intermedio: gestión de información, modelos de regresión, análisis econométrico, macros, matrices y simulaciones. Versiones 2022, 2023 y 2024.</p>
+        </div>
+        <div class="entry">
+          <h3>Laboratorio – Gestión de datos · Pregrado</h3>
+          <span class="date">2023</span>
+          <p>Manejo de las principales encuestas nacionales y otras fuentes usadas en investigación aplicada.</p>
+        </div>
+        <div class="entry">
+          <h3>Econometría Avanzada Aplicada · QLAB-PUCP</h3>
+          <span class="date">2020</span>
+          <p>Módulo de variables instrumentales para la evaluación de impacto, con aplicaciones en Stata.</p>
+        </div>
+        <div class="entry">
+          <h3>Responsable del taller de Stata y Matlab · Maestría en Economía</h3>
+          <span class="date">2017 – 2018</span>
+          <p>Material y exposición de metodologías estadísticas y econométricas para tesis y trabajos de investigación.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Universidad Peruana de Ciencias Aplicadas (UPC)</p>
+        <div class="entry">
+          <h3>Análisis de datos y Storytelling; asesoría de tesis · Pregrado</h3>
+          <span class="date now">2020 – hoy</span>
+          <p>Anteriormente dicté Microeconometría y Microeconomía.</p>
+        </div>
+        <div class="entry">
+          <h3>Data Science aplicada a la Economía; Seminario de Tesis · Posgrado</h3>
+          <span class="date">2024</span>
+          <p>Programación de algoritmos de <i>machine learning</i> en R.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Instituto Nacional de Estadística e Informática (INEI)</p>
+        <div class="entry">
+          <h3>Programación para la Ciencia de Datos con R y Python</h3>
+          <span class="date now">2025 – hoy</span>
+          <p>Curso introductorio de 15 horas para estudiantes del Programa de Extensión Universitaria «Ciencia del dato». Versiones 2025 y 2026.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Escuela de Políticas Públicas «Proimpacto»</p>
+        <div class="entry">
+          <h3>Docente y seminarista</h3>
+          <span class="date now">2023 – hoy</span>
+          <ul>
+            <li>Método de Variables Instrumentales para la Evaluación</li>
+            <li>Método de Diferencias en Diferencias para la Evaluación</li>
+            <li>Ciencia de Datos para el Análisis de Políticas Públicas</li>
+            <li>Ciencia de Datos para el Análisis de Impacto Regulatorio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Universidad San Ignacio de Loyola (USIL)</p>
+        <div class="entry">
+          <h3>Gestión y visualización de datos en Power BI; Introducción al análisis de datos económicos con R</h3>
+          <span class="date">2024 – 2026</span>
+          <p>Cursos de extensión de 24 horas para estudiantes y egresados de economía y carreras afines.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">INDECOPI</p>
+        <div class="entry">
+          <h3>Evaluación de Impacto aplicada · Gerencia de Estudios Económicos</h3>
+          <span class="date">2019</span>
+          <p>Curso de 32 horas de inferencia causal y evaluación de impacto con Stata para profesionales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section id="experiencia">
+      <h2>Experiencia profesional</h2>
+
+      <div class="inst">
+        <p class="inst-name">Ministerio de Educación del Perú (MINEDU)</p>
+        <div class="entry">
+          <h3>Consultor en gestión de evidencia y analítica de datos</h3>
+          <span class="date">2021 – 2022 · 2025 – 2026</span>
+          <p>Revisiones de literatura especializada, análisis de datos y resúmenes de política sobre educación a distancia, acceso y retornos de la educación superior, docentes y contextos educativos complejos.</p>
+        </div>
+        <div class="entry">
+          <h3>Especialista en Monitoreo y Evaluación · Dirección de Educación Secundaria</h3>
+          <span class="date">2017 – 2018</span>
+          <p>Seguimiento de las intervenciones de la Dirección; levantamiento y análisis de información de las escuelas preseleccionadas para la Jornada Escolar Completa 2019.</p>
+        </div>
+        <div class="entry">
+          <h3>Subcoordinador de Planificación y Presupuesto</h3>
+          <span class="date">2016</span>
+          <p>Coordinación con las unidades ejecutoras de Lima Metropolitana en programación y seguimiento de la ejecución presupuestal.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Organización Internacional del Trabajo (OIT)</p>
+        <div class="entry">
+          <h3>Asistente Superior de Programación</h3>
+          <span class="date">2025</span>
+          <p>Organización y análisis de información programática para mejorar el monitoreo presupuestal y de proyectos de cooperación, con soluciones en Power BI.</p>
+        </div>
+        <div class="entry">
+          <h3>Consultor para la automatización del monitoreo presupuestal y de actividades · OIT-México</h3>
+          <span class="date">2023 – 2024</span>
+          <p>Automatización de reportes interactivos con información presupuestal y de actividades de diversas fuentes.</p>
+        </div>
+        <div class="entry">
+          <h3>Consultor de monitoreo de actividades programáticas · Unidad de Programación Regional</h3>
+          <span class="date">2023</span>
+          <p>Elaboración y actualización de tableros en Power BI para el monitoreo de la Unidad y las oficinas de la región.</p>
+        </div>
+        <div class="entry">
+          <h3>Colaborador en investigación</h3>
+          <span class="date">2022 – 2023</span>
+          <p>Actualización del estudio sobre COVID-19, informalidad y empleo con modelos de probabilidad sobre datos de panel.</p>
+        </div>
+        <div class="entry">
+          <h3>Consultor de asistencia técnica para la integración de Power BI</h3>
+          <span class="date">2021</span>
+          <p>Apoyo a la Unidad de Programación Regional para adoptar Power BI en el monitoreo de la ejecución presupuestal y de las acciones de la Organización.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Banco Mundial · Oficina Regional Perú, Bolivia y Chile</p>
+        <div class="entry">
+          <h3>Consultor Economista en Gestión del Riesgo de Desastres</h3>
+          <span class="date">2019 – 2020</span>
+          <p>Diagnóstico de la normativa de gestión del riesgo de desastres, con énfasis en los gobiernos locales, e indicadores de ejecución presupuestal y de implementación de la Política Nacional.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Ministerio de la Producción (PRODUCE)</p>
+        <div class="entry">
+          <h3>Responsable de la Unidad de Gestión Estratégica y Evaluación · Programa Nacional «A Comer Pescado»</h3>
+          <span class="date">2014 – 2015</span>
+          <p>Gestión de la información del Programa, diseño de criterios de focalización, investigaciones económicas y de mercado, y planeamiento estratégico.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Ministerio de Desarrollo e Inclusión Social (MIDIS)</p>
+        <div class="entry">
+          <h3>Especialista en análisis económico y estadístico · Dirección General de Políticas y Estrategias</h3>
+          <span class="date">2012 – 2014</span>
+          <p>Diseño e implementación de la Estrategia «Incluir para Crecer»; coordinación multisectorial e intergubernamental; tableros de control para el seguimiento de intervenciones y resultados.</p>
+        </div>
+      </div>
+
+      <div class="inst">
+        <p class="inst-name">Grupo de Análisis para el Desarrollo (GRADE)</p>
+        <div class="entry">
+          <h3>Investigador asistente</h3>
+          <span class="date">2009 – 2012</span>
+          <p>Evaluación de impacto de proyectos y programas sociales (microfinanzas, infraestructura, reducción de la pobreza), con encuestas ENAHO, ENDES y censos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRABAJOS ============ -->
+    <section id="trabajos">
+      <h2>Trabajos en sector público y cooperación</h2>
+
+      <p class="sub">Consultorías seleccionadas</p>
+      <div class="entry">
+        <h3>Diagnóstico y recomendaciones para la educación básica regular en el VRAEM</h3>
+        <span class="org">Valle de los ríos Apurímac, Ene y Mantaro</span>
+        <p>Gestión educativa y acciones de los directivos, logros de aprendizaje de cuarto de primaria (2024) y retos como el atraso escolar, la deserción, la desnutrición crónica infantil y la pobreza, con datos del Censo Educativo y del INEI.
+          <a class="link" href="https://drive.google.com/file/d/1WX689B9WJDvKdIruk8Qv9ZFUXWg2rZQ2/view?usp=sharing" target="_blank" rel="noopener">Ver documento</a></p>
+      </div>
+      <div class="entry">
+        <h3>Segmentación de municipalidades para el Programa «Trabaja Perú»</h3>
+        <span class="date">2020</span>
+        <span class="org">Ministerio de Trabajo y Promoción del Empleo</span>
+        <p>Clasificación de municipalidades según informalidad, afectación por desastres naturales o COVID-19 y exclusión social, para priorizar las propuestas de financiamiento.
+          <a class="link" href="https://drive.google.com/file/d/1gg5EC-UwT3U5PuRslLaoHahjBkbUTWFD/view?usp=sharing" target="_blank" rel="noopener">Ver documento</a></p>
+      </div>
+      <div class="entry">
+        <h3>Pago del «Bono Independiente»</h3>
+        <span class="date">2020</span>
+        <span class="org">Ministerio de Trabajo y Promoción del Empleo · Programa «Trabaja Perú»</span>
+        <p>Criterios de asignación del bono y validación del padrón final de beneficiarios.</p>
+      </div>
+      <div class="entry">
+        <h3>Caracterización de las escuelas de la Jornada Escolar Completa</h3>
+        <span class="date">2014</span>
+        <span class="org">Ministerio de Educación · Dirección de Educación Secundaria</span>
+        <p>Consistencia de la información levantada en las mil escuelas elegidas para la Jornada Escolar Completa 2015 e indicadores para compararlas con el resto de escuelas secundarias públicas.</p>
+      </div>
+
+      <p class="sub">Documentos de política</p>
+      <div class="entry">
+        <h3>Informe de política sobre Gestión del Riesgo de Desastres en el Perú</h3>
+        <span class="date">2020</span>
+        <span class="org">Banco Mundial</span>
+      </div>
+      <div class="entry">
+        <h3>Política Nacional de Desarrollo e Inclusión Social – Estrategia «Incluir para Crecer»</h3>
+        <span class="date">2012 – 2014</span>
+        <span class="org">MIDIS
+          · <a class="link" href="http://repositorio.minedu.gob.pe/handle/123456789/4430" target="_blank" rel="noopener">Ver documento</a></span>
+      </div>
+
+      <p class="sub">Gestión y visualización de datos</p>
+      <div class="entry">
+        <h3>¿Dónde estamos y qué priorizar? Violencia de género en América Latina, con énfasis en el Perú</h3>
+        <span class="date">2026</span>
+        <span class="org">Power BI · DATACCIÓN: Datatón Regional para la Igualdad, ONU Mujeres</span>
+        <p>Situación de la violencia de género en la región y en el Perú, con datos regionales y microdatos de encuestas.
+          <a class="link" href="https://app.powerbi.com/view?r=eyJrIjoiODgzYjNjZTctYTE2ZC00MGJiLWI5YTEtZGJjMjYyODg4Njg0IiwidCI6IjBlMGNiMDYwLTA5YWQtNDlmNS1hMDA1LTY4YjliNDlhYTFmNiIsImMiOjR9" target="_blank" rel="noopener">Ver tablero</a></p>
+      </div>
+      <div class="entry">
+        <h3>Evolución de los logros de aprendizaje en el Perú (2016–2024)</h3>
+        <span class="org">Power BI · Ministerio de Educación del Perú</span>
+        <p>Resultados de Lectura y Matemática en primaria y secundaria, desagregados por ámbito, región, gestión y sexo para identificar brechas.
+          <a class="link" href="https://app.powerbi.com/view?r=eyJrIjoiMzA5NmJjNDQtODEwZS00ZTJjLWEyZDItNjg0NWNlZTU3MWE3IiwidCI6IjBlMGNiMDYwLTA5YWQtNDlmNS1hMDA1LTY4YjliNDlhYTFmNiIsImMiOjR9" target="_blank" rel="noopener">Ver tablero</a></p>
+      </div>
+      <div class="entry">
+        <h3>Seguimiento de COVID-19 en el Perú</h3>
+        <span class="date">2020 – 2021</span>
+        <span class="org">Tableau · datos públicos</span>
+        <p>Casos, fallecimientos y vacunación, con filtros hasta el nivel distrital.
+          <a class="link" href="https://public.tableau.com/shared/4YPSGB8DZ?:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">Ver tablero</a></p>
+      </div>
+    </section>
+
+    <!-- ============ INVESTIGACIÓN ============ -->
+    <section id="investigacion">
+      <h2>Líneas de investigación</h2>
+      <div class="lines">
+        <div class="line">
+          <h3>Analítica y ciencia de datos para el bien común</h3>
+          <p><i>Machine learning</i>, automatización y visualización de datos para el monitoreo y la toma de decisiones públicas.</p>
+        </div>
+        <div class="line">
+          <h3>Diseño y evaluación de políticas enfocadas en resultados</h3>
+          <p>Evaluación de impacto experimental y cuasiexperimental, focalización y seguimiento de programas.</p>
+        </div>
+        <div class="line">
+          <h3>Mercado laboral, informalidad y migración</h3>
+          <p>La informalidad como estrategia de ingresos tras la COVID-19 y el efecto de la migración venezolana en el empleo de los nativos.</p>
+        </div>
+        <div class="line">
+          <h3>Política educativa</h3>
+          <p>Logros de aprendizaje, brechas territoriales y gestión escolar con datos administrativos y evaluaciones nacionales.</p>
+        </div>
+        <div class="line">
+          <h3>Bienestar y programas sociales</h3>
+          <p>Bienestar subjetivo, percepción de bienestar e impacto de los programas sociales en hogares rurales.</p>
+        </div>
+        <div class="line">
+          <h3>Género y violencia</h3>
+          <p>Transmisión intergeneracional de la violencia doméstica y brechas de género en el poder político.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICACIONES ============ -->
+    <section id="publicaciones">
+      <h2>Publicaciones</h2>
+      <ul class="pubs">
+        <li>
+          <span class="y">2023</span>
+          <div>
+            <div class="t">“Resilience or need? Covid-19, informality and the probability of being unemployed”</div>
+            <div class="v">Con Juan Chacaltana y Julio Flores. Background Paper N.º 17, Organización Internacional del Trabajo.
+              <a class="link" href="https://www.ilo.org/wcmsp5/groups/public/---ed_emp/documents/publication/wcms_890280.pdf" target="_blank" rel="noopener">PDF</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="y">2021</span>
+          <div>
+            <div class="t">“Percepción de bienestar en un escenario de moderada estabilidad política y económica en el Perú: 2013-2017”</div>
+            <div class="v">Revista <i>Económica</i>, Edición XIII, PUCP.
+              <a class="link" href="https://revistas.pucp.edu.pe/index.php/economica/article/view/25077/23764" target="_blank" rel="noopener">Enlace</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="y">2021</span>
+          <div>
+            <div class="t">“Crisis de mortalidad ante COVID-19. Una comparación regional”</div>
+            <div class="v">Capítulo en <i>Covid-19 y Desarrollo Humano en América Latina</i>. Instituto de Desarrollo Humano de América Latina, PUCP.
+              <a class="link" href="https://www.pucp.edu.pe/idhal/publicacion/covid-19-crisis-de-desarrollo-humano-en-america-latina/" target="_blank" rel="noopener">Enlace</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="y">2021</span>
+          <div>
+            <div class="t">“Brechas de género en el poder político peruano durante el siglo XXI”</div>
+            <div class="v">Con Valeria Arnao. Revista <i>Económica</i>, Edición XII, PUCP.
+              <a class="link" href="https://revistas.pucp.edu.pe/index.php/economica/article/view/24497/23255" target="_blank" rel="noopener">Enlace</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="y">2013</span>
+          <div>
+            <div class="t">“Madres e hijas maltratadas: la transmisión intergeneracional de la violencia doméstica en el Perú”</div>
+            <div class="v">Avances de Investigación N.º 9, Grupo de Análisis para el Desarrollo (GRADE).
+              <a class="link" href="http://www.grade.org.pe/upload/publicaciones/archivo/download/pubs/AI9.pdf" target="_blank" rel="noopener">PDF</a></div>
+          </div>
+        </li>
+      </ul>
+
+      <p class="sub">Ponencias</p>
+      <ul class="pubs">
+        <li>
+          <span class="y">2023</span>
+          <div>
+            <div class="t">“Inteligencia Artificial y Ciencia de Datos en el diseño y evaluación de Políticas Públicas: ¿hacia dónde vamos?”</div>
+            <div class="v">Seminario «Nuevas Tendencias en Políticas Públicas en el Perú», Escuela Proimpacto.</div>
+          </div>
+        </li>
+      </ul>
+
+      <p class="sub">Participación como asistente de investigación</p>
+      <ul class="pubs">
+        <li>
+          <span class="y">GRADE</span>
+          <div class="v">Evaluación de un piloto de capacitación en microfinanzas para mujeres en Lima (Banco Mundial y UNIFEM), publicada en el <i>Journal of Development Economics</i>.
+            <a class="link" href="https://www.sciencedirect.com/science/article/abs/pii/S0304387814001187" target="_blank" rel="noopener">Enlace</a></div>
+        </li>
+        <li>
+          <span class="y">GRADE</span>
+          <div class="v">Efectos de un programa de educación sexual en línea en escuelas públicas de Colombia, publicada en <i>The World Bank Economic Review</i>.
+            <a class="link" href="https://academic.oup.com/wber/article-abstract/34/2/371/5535413" target="_blank" rel="noopener">Enlace</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ FORMACIÓN ============ -->
+    <section id="formacion">
+      <h2>Formación y reconocimientos</h2>
+
+      <p class="sub">Grados</p>
+      <div class="entry">
+        <h3>Magíster en Economía de las Políticas Públicas</h3>
+        <span class="date">2019</span>
+        <span class="org">Barcelona Graduate School of Economics (Universitat Pompeu Fabra y Universitat Autònoma de Barcelona)</span>
+        <p>Tesis: “The short term impact of Venezuelan migration on the labor outcomes of natives in Peru and Colombia”.</p>
+      </div>
+      <div class="entry">
+        <h3>Magíster en Economía</h3>
+        <span class="date">2017</span>
+        <span class="org">Pontificia Universidad Católica del Perú</span>
+        <p>Tesis sobre el impacto de los programas sociales en el bienestar subjetivo de los hogares rurales peruanos, 2012-2015.
+          <a class="link" href="http://tesis.pucp.edu.pe/repositorio/handle/20.500.12404/8299" target="_blank" rel="noopener">Repositorio</a></p>
+      </div>
+      <div class="entry">
+        <h3>Licenciado en Economía</h3>
+        <span class="date">2008</span>
+        <span class="org">Pontificia Universidad Católica del Perú</span>
+        <p>Tesis sobre los determinantes del acceso a telefonía móvil en centros poblados rurales del Perú, 2007-2012.
+          <a class="link" href="http://tesis.pucp.edu.pe/repositorio/handle/20.500.12404/7324" target="_blank" rel="noopener">Repositorio</a></p>
+      </div>
+
+      <p class="sub">Premios y becas</p>
+      <ul class="pubs">
+        <li><span class="y">2018</span><div class="v">Media beca académica para la maestría en Economía de las Políticas Públicas, Barcelona Graduate School of Economics.</div></li>
+        <li><span class="y">2017</span><div class="v">Beca para un curso internacional de Economía Aplicada, otorgada al mejor alumno de la Maestría en Economía de la PUCP.</div></li>
+        <li><span class="y">2015</span><div class="v">Beca «Aristóteles», Escuela de Posgrado de la PUCP.</div></li>
+        <li><span class="y">2011</span><div class="v">Beca de Investigación Junior, Segundo Concurso de Investigación GRADE – IDRC, Iniciativa «Think Tank».</div></li>
+      </ul>
+
+      <p class="sub">Capacitación</p>
+      <ul class="pubs">
+        <li><span class="y">2022</span><div class="v">Machine Learning con R (24 h) · INFOX Educación</div></li>
+        <li><span class="y">2021</span><div class="v">Python para Economía y Finanzas (24 h) · INFOX Educación</div></li>
+        <li><span class="y">2017</span><div class="v">Econometrics of Cross-Section Data with Applications · Barcelona GSE Summer School</div></li>
+        <li><span class="y">2017</span><div class="v">Curso Técnico de Evaluación de Impacto (48 h) · Universidad del Pacífico y Universidad de Minnesota</div></li>
+      </ul>
+
+      <p class="sub">Idiomas y herramientas</p>
+      <ul class="facts">
+        <li><b>Idiomas:</b> español (materno), inglés (avanzado)</li>
+        <li><b>Stata:</b> avanzado</li>
+        <li><b>R y Python:</b> intermedio</li>
+        <li><b>Power BI:</b> intermedio · <b>Tableau</b></li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p class="lead">Escríbeme a <a href="mailto:cmora@pucp.pe">cmora@pucp.pe</a>.</p>
+      <p style="color:var(--muted); margin-top:8px">Pontificia Universidad Católica del Perú · Lima, Perú ·
+        <a href="https://www.linkedin.com/in/cesarmora85" target="_blank" rel="noopener">LinkedIn</a></p>
+    </section>
+
+  </main>
+</div>
+<footer>© César Mora Ruiz</footer>
+
+<script>
+  // Resalta en el menú la sección visible
+  const links = [...document.querySelectorAll('nav a')];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
